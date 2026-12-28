@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Урок 13 · 兼职 — Повторение</title>
+<style>
+  :root{
+    --bg:#0f1220; --bg2:#171b30; --card:#1e2340; --card2:#242a4d;
+    --accent:#7c9eff; --accent2:#ffd166; --green:#7ee0a3; --pink:#ff9db8;
+    --text:#eef1ff; --muted:#9aa3c7; --border:rgba(124,158,255,.25);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:"Segoe UI","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,#26305e 0%,transparent 60%),
+               radial-gradient(900px 500px at -10% 30%,#1c2b4a 0%,transparent 55%),var(--bg);
+    color:var(--text); line-height:1.6; min-height:100vh;
+  }
+  header{
+    padding:56px 24px 32px; text-align:center; position:relative; overflow:hidden;
+  }
+  header h1{font-size:clamp(2.2rem,6vw,3.6rem); letter-spacing:.08em}
+  header h1 .zi{color:var(--accent)}
+  header p{color:var(--muted); margin-top:10px; font-size:1.05rem}
+  .badge{
+    display:inline-block; background:linear-gradient(135deg,var(--accent),#a48bff);
+    color:#0f1220; font-weight:700; padding:4px 16px; border-radius:999px;
+    font-size:.85rem; letter-spacing:.15em; text-transform:uppercase; margin-bottom:14px;
+  }
+  nav{
+    position:sticky; top:0; z-index:50; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;
+    background:rgba(15,18,32,.85); backdrop-filter:blur(10px);
+    padding:12px 16px; border-bottom:1px solid var(--border);
+  }
+  nav a{
+    color:var(--muted); text-decoration:none; padding:8px 16px; border-radius:999px;
+    font-size:.92rem; transition:.2s; border:1px solid transparent;
+  }
+  nav a:hover, nav a.active{color:var(--text); background:var(--card); border-color:var(--border)}
+  section{max-width:1000px; margin:0 auto; padding:56px 24px 8px}
+  h2{
+    font-size:1.7rem; margin-bottom:8px; display:flex; align-items:center; gap:12px;
+  }
+  h2 .num{
+    background:var(--accent2); color:#0f1220; width:38px; height:38px; border-radius:12px;
+    display:grid; place-items:center; font-size:1.1rem; flex-shrink:0;
+  }
+  .sub{color:var(--muted); margin-bottom:28px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px}
+  .word{
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:18px; transition:.25s; cursor:default;
+  }
+  .word:hover{transform:translateY(-4px); border-color:var(--accent); box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .word .zi{font-size:1.9rem; font-weight:700; color:var(--accent2)}
+  .word .py{color:var(--green); font-size:.95rem; margin-top:2px}
+  .word .tr{color:var(--muted); font-size:.95rem; margin-top:6px}
+  .patterns{display:flex; flex-direction:column; gap:14px}
+  .pattern{
+    background:var(--card); border-left:4px solid var(--accent); border-radius:12px;
+    padding:16px 20px;
+  }
+  .pattern .cn{font-size:1.35rem; color:var(--text)}
+  .pattern .py{color:var(--green); font-size:.95rem}
+  .pattern .ru{color:var(--muted); font-size:.95rem; margin-top:4px}
+  .text-box{
+    background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--border);
+    border-radius:20px; padding:28px;
+  }
+  .text-box p{margin-bottom:14px; font-size:1.15rem}
+  .text-box .py{color:var(--green); font-size:.9rem; display:block}
+  .text-box .ru{color:var(--muted); font-size:.92rem; display:block; margin-top:2px}
+  .quiz-q{
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:20px; margin-bottom:16px;
+  }
+  .quiz-q h3{font-size:1.05rem; margin-bottom:12px}
+  .quiz-q h3 .cn{color:var(--accent2)}
+  .opt{
+    display:block; width:100%; text-align:left; background:var(--bg2); color:var(--text);
+    border:1px solid var(--border); border-radius:10px; padding:10px 14px; margin-bottom:8px;
+    cursor:pointer; font-size:.95rem; transition:.15s;
+  }
+  .opt:hover{border-color:var(--accent)}
+  .opt.correct{background:rgba(126,224,163,.15); border-color:var(--green)}
+  .opt.wrong{background:rgba(255,120,120,.12); border-color:#ff7b7b}
+  .opt:disabled{cursor:default; opacity:.85}
+  .exercise{
+    background:var(--card); border:1px solid var(--border); border-radius:16px;
+    padding:20px; margin-bottom:16px;
+  }
+  .exercise input{
+    background:var(--bg2); border:1px solid var(--border); color:var(--text);
+    border-radius:10px; padding:10px 14px; font-size:1.05rem; width:220px; margin-top:8px;
+    outline:none;
+  }
+  .exercise input:focus{border-color:var(--accent)}
+  .exercise .hint{color:var(--green); font-size:.9rem}
+  .check-btn{
+    background:linear-gradient(135deg,var(--accent),#a48bff); color:#0f1220; border:none;
+    font-weight:700; padding:12px 28px; border-radius:999px; cursor:pointer; font-size:1rem;
+    margin-top:10px; transition:.2s;
+  }
+  .check-btn:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(124,158,255,.35)}
+  .result{margin-top:10px; font-weight:600}
+  .result.ok{color:var(--green)} .result.bad{color:#ff7b7b}
+  .match-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:10px}
+  .match-row select{
+    background:var(--bg2); color:var(--text); border:1px solid var(--border);
+    border-radius:8px; padding:8px 12px; font-size:.95rem;
+  }
+  footer{text-align:center; color:var(--muted); padding:48px 20px 32px; font-size:.9rem}
+  .tip{
+    background:rgba(255,209,102,.08); border:1px solid rgba(255,209,102,.3);
+    border-radius:12px; padding:14px 18px; color:#ffe1a0; font-size:.95rem; margin-top:20px;
+  }
+  @media(max-width:600px){ .word .zi{font-size:1.6rem} }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="badge">Повторение · Урок 13</span>
+  <h1><span class="zi">兼职</span> jiānzhí — Подработка</h1>
+  <p>Китайский язык · Повторение слов, шаблонов предложений и текста</p>
+</header>
+
+<nav>
+  <a href="#words">📖 Слова</a>
+  <a href="#patterns">💬 Шаблоны</a>
+  <a href="#text">📄 Текст</a>
+  <a href="#quiz">✏️ Задания</a>
+</nav>
+
+<!-- ===================== СЛОВА ===================== -->
+<section id="words">
+  <h2><span class="num">1</span> Новые слова · 生词</h2>
+  <p class="sub">Наведи на карточку — вспомни перевод, проверь себя.</p>
+  <div class="grid">
+    <div class="word"><div class="zi">赚钱</div><div class="py">zhuàn qián</div><div class="tr">зарабатывать деньги</div></div>
+    <div class="word"><div class="zi">可以</div><div class="py">kěyǐ</div><div class="tr">мочь, можно</div></div>
+    <div class="word"><div class="zi">饿</div><div class="py">è</div><div class="tr">быть голодным</div></div>
+    <div class="word"><div class="zi">张</div><div class="py">zhāng</div><div class="tr">счётное слово (карточки, бумага)</div></div>
+    <div class="word"><div class="zi">名片</div><div class="py">míngpiàn</div><div class="tr">визитная карточка</div></div>
+    <div class="word"><div class="zi">替</div><div class="py">tì</div><div class="tr">за, вместо (кого-л.)</div></div>
+    <div class="word"><div class="zi">送</div><div class="py">sòng</div><div class="tr">отправлять, дарить</div></div>
+    <div class="word"><div class="zi">外卖</div><div class="py">wàimài</div><div class="tr">доставка еды, еда навынос</div></div>
+    <div class="word"><div class="zi">给</div><div class="py">gěi</div><div class="tr">дать, для</div></div>
+    <div class="word"><div class="zi">打</div><div class="py">dǎ</div><div class="tr">звонить (по телефону)</div></div>
+    <div class="word"><div class="zi">菜单</div><div class="py">càidān</div><div class="tr">меню</div></div>
+    <div class="word"><div class="zi">羊肉</div><div class="py">yángròu</div><div class="tr">баранина</div></div>
+    <div class="word"><div class="zi">快餐</div><div class="py">kuàicān</div><div class="tr">фастфуд</div></div>
+  </div>
+</section>
+
+<!-- ===================== ШАБЛОНЫ ===================== -->
+<section id="patterns">
+  <h2><span class="num">2</span> Шаблоны предложений · 句型</h2>
+  <p class="sub">Ключевые конструкции урока — прочитай вслух и повтори.</p>
+  <div class="patterns">
+    <div class="pattern">
+      <div class="cn">这张名片是谁的？</div>
+      <div class="py">Zhè zhāng míngpiàn shì shéi de?</div>
+      <div class="ru">Чья это визитка? (чья = 谁的)</div>
+    </div>
+    <div class="pattern">
+      <div class="cn">他替一个饭馆送外卖。</div>
+      <div class="py">Tā tì yí ge fànguǎn sòng wàimài.</div>
+      <div class="ru">Он доставляет еду для одного ресторана.</div>
+    </div>
+    <div class="pattern">
+      <div class="cn">我有那个饭馆的菜单。</div>
+      <div class="py">Wǒ yǒu nàge fànguǎn de càidān.</div>
+      <div class="ru">У меня есть меню того ресторана.</div>
+    </div>
+    <div class="pattern">
+      <div class="cn">我们给他打电话吧。</div>
+      <div class="py">Wǒmen gěi tā dǎ diànhuà ba.</div>
+      <div class="ru">Давай позвоним ему. (打电话 — звонить по телефону)</div>
+    </div>
+    <div class="pattern">
+      <div class="cn">他来兼职，不是因为想赚钱，是因为喜欢。</div>
+      <div class="py">Tā lái jiānzhí, bú shì yīnwèi xiǎng zhuàn qián, shì yīnwèi xǐhuan.</div>
+      <div class="ru">Он пришёл на подработку не потому, что хочет заработать денег, а потому что ему нравится.</div>
+    </div>
+  </div>
+  <div class="tip">💡 Обрати внимание: <b>不是因为…，是因为…</b> — конструкция «не потому что…, а потому что…».</div>
+</section>
+
+<!-- ===================== ТЕКСТ ===================== -->
+<section id="text">
+  <h2><span class="num">3</span> Текст · 课文</h2>
+  <p class="sub">Прочитай текст с пиньинем и переводом.</p>
+  <div class="text-box">
+    <p>
+      我有一个朋友，他从广州来，他想来学校的图书馆兼职。<span class="py">Wǒ yǒu yí ge péngyou, tā cóng Guǎngzhōu lái, tā xiǎng lái xuéxiào de túshūguǎn jiānzhí.</span>
+      <span class="ru">У меня есть друг, он приехал из Гуанчжоу, он хочет подрабатывать в библиотеке школы.</span>
+    </p>
+    <p>
+      他比我大一点儿，做过图书馆的兼职。他说，他<span class="py">Tā bǐ wǒ dà yìdiǎnr, zuòguò túshūguǎn de jiānzhí. Tā shuō, tā…</span>
+      <span class="ru">Он чуть старше меня, уже подрабатывал в библиотеке. Он говорит, что…</span>
+    </p>
+  </div>
+</section>
+
+<!-- ===================== ЗАДАНИЯ ===================== -->
+<section id="quiz">
+  <h2><span class="num">4</span> Задания · 练习</h2>
+  <p class="sub">Проверь себя: выбор ответа, соответствия и перевод.</p>
+
+  <div class="quiz-q">
+    <h3>1. Как переводится <span class="cn">赚钱</span>?</h3>
+    <button class="opt" data-ok="0">зарабатывать деньги</button>
+    <button class="opt">тратить деньги</button>
+    <button class="opt">копить деньги</button>
+  </div>
+
+  <div class="quiz-q">
+    <h3>2. <span class="cn">我们给他打电话吧。</span> — что это значит?</h3>
+    <button class="opt">Давай дадим ему телефон.</button>
+    <button class="opt" data-ok="1">Давай позвоним ему.</button>
+    <button class="opt">Он нам позвонит.</button>
+  </div>
+
+  <div class="quiz-q">
+    <h3>3. Счётное слово 张 (zhāng) употребляется с…</h3>
+    <button class="opt">водой</button>
+    <button class="opt" data-ok="1">карточками, бумагой</button>
+    <button class="opt">едой</button>
+  </div>
+
+  <div class="quiz-q">
+    <h3>4. Выбери правильный перевод: «Чья это визитка?»</h3>
+    <button class="opt">这张名片是什么？</button>
+    <button class="opt" data-ok="1">这张名片是谁的？</button>
+    <button class="opt">这是谁的名片吗？</button>
+  </div>
+
+  <div class="quiz-q">
+    <h3>5. 外卖 (wàimài) — это…</h3>
+    <button class="opt">покупки</button>
+    <button class="opt" data-ok="1">доставка еды / еда навынос</button>
+    <button class="opt">почта</button>
+  </div>
+
+  <div class="exercise">
+    <h3>6. Соедини слово с переводом</h3>
+    <div class="match-row">菜单 <select data-ans="menu"><option value="">— выбери —</option><option value="menu">меню</option><option value="mutton">баранина</option><option value="fastfood">фастфуд</option></select> <span class="hint" id="m1"></span></div>
+    <div class="match-row">羊肉 <select data-ans="mutton"><option value="">— выбери —</option><option value="menu">меню</option><option value="mutton">баранина</option><option value="fastfood">фастфуд</option></select> <span class="hint" id="m2"></span></div>
+    <div class="match-row">快餐 <select data-ans="fastfood"><option value="">— выбери —</option><option value="menu">меню</option><option value="mutton">баранина</option><option value="fastfood">фастфуд</option></select> <span class="hint" id="m3"></span></div>
+  </div>
+
+  <div class="exercise">
+    <h3>7. Переведи на китайский: «У меня есть меню того ресторана»</h3>
+    <input type="text" id="trans-input" placeholder="Введи предложение…">
+    <div class="hint">Подсказка: 有 … 那个饭馆 … 菜单</div><br>
+    <button class="check-btn" onclick="checkTrans()">Проверить</button>
+    <div class="result" id="trans-result"></div>
+  </div>
+</section>
+
+<footer>Сделано для повторения · Урок 13 «兼职» · vk.com/oskolchinese</footer>
+
+<script>
+  // Подсветка активного пункта меню
+  const links=document.querySelectorAll('nav a');
+  const secs=[...document.querySelectorAll('section')];
+  window.addEventListener('scroll',()=>{
+    let cur=secs[0].id;
+    secs.forEach(s=>{ if(scrollY>=s.offsetTop-140) cur=s.id; });
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+  });
+
+  // Тесты
+  document.querySelectorAll('.quiz-q').forEach(q=>{
+    q.querySelectorAll('.opt').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(btn.dataset.ok!==undefined){
+          btn.classList.add('correct');
+        }else{
+          btn.classList.add('wrong');
+          const right=q.querySelector('[data-ok]');
+          if(right) right.classList.add('correct');
+        }
+        q.querySelectorAll('.opt').forEach(b=>b.disabled=true);
+      });
+    });
+  });
+
+  // Соответствия
+  document.querySelectorAll('.match-row select').forEach((sel,i)=>{
+    sel.addEventListener('change',()=>{
+      const el=document.getElementById('m'+(i+1));
+      if(sel.value===sel.dataset.ans){ el.textContent='✓ верно'; el.style.color='var(--green)'; }
+      else { el.textContent='✗ неверно'; el.style.color='#ff7b7b'; }
+    });
+  });
+
+  // Перевод
+  function checkTrans(){
+    const v=document.getElementById('trans-input').value.replace(/\s+/g,'');
+    const ok=['我有那个饭馆的菜单','我有那個飯館的菜單'];
+    const r=document.getElementById('trans-result');
+    if(ok.includes(v)){ r.textContent='✓ Правильно! 我有那个饭馆的菜单。'; r.className='result ok'; }
+    else { r.textContent='✗ Попробуй ещё. Правильный ответ: 我有那个饭馆的菜单。'; r.className='result bad'; }
+  }
+</script>
+</body>
+</html>
